@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yavleninma.github.io/presentation-demand-2026/sitemap.xml
