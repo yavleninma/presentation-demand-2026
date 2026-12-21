@@ -1,6 +1,6 @@
 # Как создать презентацию по теме или тексту доклада
 
-[Как создать презентацию с ИИ по одной теме](https://yavleninma.github.io/presentation-demand-2026/topic.html). Понадобится одна фраза о задаче и пара слов о слушателях. Выберите цель, скопируйте задание на три слайда и [откройте форму Внятно.про](https://vnyatno.pro/?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=topic_readme#compose). Разбор срочной заявки показывает, где заканчиваются факты и начинается решение команды.
+[Как создать презентацию с ИИ по одной теме](https://yavleninma.github.io/presentation-demand-2026/topic.html). Понадобится одна фраза о задаче и пара слов о слушателях. Выберите цель, скопируйте задание на три слайда и [откройте форму Внятно.про](https://vnyatno.pro/?utm_source=github&utm_medium=referral&utm_campaign=presentation_topic&utm_content=topic_readme#compose). Разбор срочной заявки показывает, где заканчиваются факты и начинается решение команды.
 
 [Как создать презентацию с ИИ по тексту и сравнить Gamma с Внятно.про](https://yavleninma.github.io/presentation-demand-2026/compare.html). Попробуйте задачи для [клиента](https://yavleninma.github.io/presentation-demand-2026/compare.html#offer), [сотрудников](https://yavleninma.github.io/presentation-demand-2026/compare.html#training) или [учебного доклада](https://yavleninma.github.io/presentation-demand-2026/compare.html#talk). Скопируйте исходник и задание, затем отметьте, какие детали сохранил каждый сервис. В комплекте есть ответы для самопроверки.
 
