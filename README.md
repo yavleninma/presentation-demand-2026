@@ -1,5 +1,7 @@
 # Презентация по тексту доклада на 3, 5 или 10 минут
 
+[Проверить факты в презентации с ИИ](https://yavleninma.github.io/presentation-demand-2026/facts.html). Потренируйтесь на истории ярославского театра, главах «Евгения Онегина» и диаграмме об угле. В каждом упражнении есть исходный материал, два варианта подписи и объяснение. Для своей темы скопируйте задание внизу страницы.
+
 [Открыть планировщик выступления](https://yavleninma.github.io/presentation-demand-2026/) · [Скачать доклад в Word](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-talk.docx) · [Скачать слайд с таблицей PowerPoint](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-table.pptx)
 
 [Внятно.про](https://vnyatno.pro/?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=readme) — ИИ для работы, учёбы и жизни. В этом практикуме покажем, как составить презентацию по готовому тексту, выделить вывод и проверить, что осталось за рамками доклада. Для тренировки есть учебный отчёт с вымышленными данными.

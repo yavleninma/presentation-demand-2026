@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как проверить факты в презентации с ИИ — Внятно.про</title>
+<meta name="description" content="Три упражнения с разбором и шаблон задания для ИИ. Проверьте даты в истории Ярославля, факты о Пушкине и диаграмму о Ростовской области.">
+<link rel="canonical" href="https://yavleninma.github.io/presentation-demand-2026/facts.html"><link rel="alternate" type="text/plain" href="https://yavleninma.github.io/presentation-demand-2026/llms.txt" title="Справочник практикума">
+<meta name="robots" content="index,follow"><meta property="og:type" content="article"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как проверить факты в презентации с ИИ"><meta property="og:url" content="https://yavleninma.github.io/presentation-demand-2026/facts.html"><meta property="og:description" content="Выберите подпись для каждого из трёх слайдов. Затем возьмите задание для нейросети и подставьте в него свои источники.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Как проверить факты в презентации с ИИ","description":"Выберите подпись для каждого из трёх слайдов. Затем возьмите задание для нейросети и подставьте в него свои источники.","inLanguage":"ru","url":"https://yavleninma.github.io/presentation-demand-2026/facts.html","learningResourceType":"Практическое задание","author":{"@type":"Organization","name":"Внятно.про","url":"https://vnyatno.pro/"},"citation":["https://volkovteatr.ru/theatre/basic-information/","https://pushkinland.ru/2018/lib/lexh18.php","https://rostov.rbc.ru/rostov/freenews/684030b39a7947cfd5c27436"]}</script>
+<style>
+[hidden]{display:none!important}
+:root{--ink:#182640;--muted:#4c6076;--blue:#154bc4;--line:#cdd7e5;--paper:#f7f9fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+main,header,footer{width:min(1110px,91%);margin:auto}
+header,footer,.controls,.steps li,.action{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header{padding:22px 0;border-bottom:1px solid var(--line);font-size:15px}
+.brand{font-size:23px;color:var(--ink);letter-spacing:-.055em;font-weight:800;text-decoration:none}.brand span{color:var(--blue)}
+a{color:var(--blue);text-underline-offset:.2em}a:hover{color:#062877}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.042em;line-height:1.07;text-wrap:balance}
+h1{font-size:clamp(36px,4.65vw,61px)}h2{font-size:clamp(29px,3vw,39px);margin-bottom:20px}h3{font-size:19px;line-height:1.35;margin-bottom:4px}
+.eyebrow{font-weight:650;font-size:15px;color:var(--blue);margin-bottom:14px}
+
+main,header,footer{width:min(1060px,91%)}.hero{padding:52px 0 30px;display:grid;grid-template-columns:1fr 270px;align-items:center;gap:50px}.hero p{max-width:660px}.hero p:last-child{margin-top:18px;color:var(--muted)}
+h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(26px,3vw,35px);margin-bottom:16px}h3{margin-bottom:14px;font-size:20px}
+.score{padding:24px 25px;border-radius:18px;background:#e3edff;display:grid;gap:12px;color:#123579}.track{display:flex;gap:7px}.track span{height:7px;background:white;flex:1;border-radius:10px}.track .ok{background:#0c7756}.track .miss{background:#c44c20}
+.card{display:grid;grid-template-columns:43% 1fr;gap:5%;background:white;border:1px solid var(--line);padding:clamp(21px,3.1vw,36px);border-radius:20px;margin-bottom:20px}
+.source{display:inline-block;margin-top:14px;font-size:15px}.subject{padding-right:5%}
+button,select,textarea,.button{font:inherit;border:1px solid #bccbde;border-radius:10px;padding:12px 15px;background:white;color:inherit;cursor:pointer;text-decoration:none}
+.choice button{display:flex;text-align:left;gap:14px;width:100%;font-size:16px;line-height:1.4;align-items:baseline;margin-bottom:10px}.choice button span{font-weight:750;color:#2e568f}
+button:hover{border-color:var(--blue);background:#f3f7ff}button[data-right=true][aria-pressed=true]{background:#e5f8ee;border-color:#0f845c}button[data-right=false][aria-pressed=true]{background:#fff0e9;border-color:#b7491d}
+details,summary{font-size:16px}summary{color:var(--blue);cursor:pointer;padding:5px 0}details p{margin-top:7px;color:#354863}[role=status]{font-size:15px;font-weight:650}
+:focus-visible{outline:3px solid #db7201;outline-offset:3px}
+.use{padding:36px 0}.use .eyebrow{margin:0 0 10px}select{margin:16px 0;max-width:100%}textarea{display:block;width:100%;cursor:text;resize:vertical;font-size:16px;line-height:1.5;min-height:230px;margin-bottom:18px}.action{justify-content:flex-start;flex-wrap:wrap}
+.primary,.button{font-weight:650}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#103994}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:15px}#note{margin-top:10px}.action a{color:var(--blue)}
+@media(max-width:760px){.hero,.card{grid-template-columns:1fr;gap:22px}.hero{padding:28px 0 18px}.score{padding:14px 18px;gap:8px}.subject{padding:0}.card{border-radius:14px}.action>*{text-align:center;width:100%}footer{align-items:flex-start;flex-direction:column}header{padding:14px 0;font-size:14px}header a:last-child{text-align:right}body{font-size:16px}textarea{min-height:320px}select{width:100%}.brand{font-size:21px}}
+</style></head><body>
+<header><a class="brand" href="https://vnyatno.pro/">Внятно<span>.про</span></a><a href="./">План доклада</a></header>
+<main>
+<div class="hero"><div><p class="eyebrow">Практикум для работы и учёбы</p><h1>Как проверить факты в презентации с ИИ</h1><p>Выберите подпись для каждого из трёх слайдов. Затем возьмите задание для нейросети и подставьте в него свои источники.</p></div>
+<div class="score"><b id="count" aria-live="polite">Верно 0 из 3</b><div class="track" aria-hidden="true"><span></span><span></span><span></span></div><small>Можно менять ответы.</small></div></div>
+<noscript>Откройте «Показать разбор» под каждым вопросом и сравните свой вариант с ответом.</noscript>
+<section class="card" id="topic1" aria-labelledby="t0">
+<div class="subject"><p class="eyebrow">01 / 03 &nbsp; История</p><h2 id="t0">Фёдор Волков и Ярославль</h2><p>В 1750 году Фёдор Волков открыл театр в Ярославле. В 1911 году открылось новое здание по проекту Николая Спирина.</p><a class="source" href="https://volkovteatr.ru/theatre/basic-information/" target="_blank" rel="noopener noreferrer">Волковский театр ↗</a></div>
+<div class="choice"><h3>На слайде здание Спирина. Какая подпись ему подходит?</h3>
+<button type="button" aria-pressed="false" data-right="false"><span>А</span>Здание, в котором Фёдор Волков открыл театр в 1750 году</button>
+<button type="button" aria-pressed="false" data-right="true"><span>Б</span>Ярославский театр. Здание по проекту Николая Спирина открыли в 1911 году</button>
+<p role="status" aria-live="polite"></p>
+<details><summary>Показать разбор</summary><p><b>Подходит Б.</b> Между двумя событиями 161 год. Дата основания театра не говорит о возрасте здания на фотографии. Если снимок современный, не ставьте под ним «Ярославль, 1911 год».</p></details>
+</div></section>
+<section class="card" id="topic2" aria-labelledby="t1">
+<div class="subject"><p class="eyebrow">02 / 03 &nbsp; Литература</p><h2 id="t1">Пушкин в Михайловском</h2><p>В Михайловском Александр Пушкин работал над центральными главами романа «Евгений Онегин».</p><a class="source" href="https://pushkinland.ru/2018/lib/lexh18.php" target="_blank" rel="noopener noreferrer">Пушкинский заповедник ↗</a></div>
+<div class="choice"><h3>Какой заголовок точно передаёт смысл выписки?</h3>
+<button type="button" aria-pressed="false" data-right="true"><span>А</span>В Михайловском Пушкин написал центральные главы «Евгения Онегина»</button>
+<button type="button" aria-pressed="false" data-right="false"><span>Б</span>Весь роман «Евгений Онегин» написан в Михайловском</button>
+<p role="status" aria-live="polite"></p>
+<details><summary>Показать разбор</summary><p><b>Подходит А.</b> За вывод о целом романе отвечает одно слово «весь». В выписке речь только о части текста. Если нужно назвать номера глав, понадобится ещё один источник.</p></details>
+</div></section>
+<section class="card" id="topic3" aria-labelledby="t2">
+<div class="subject"><p class="eyebrow">03 / 03 &nbsp; География</p><h2 id="t2">Уголь Ростовской области</h2><p>В Ростовской области за 2023 год добыли 5,4 млн тонн угля, за 2024 год — 5 млн тонн. В публикации значения округлены.</p><a class="source" href="https://rostov.rbc.ru/rostov/freenews/684030b39a7947cfd5c27436" target="_blank" rel="noopener noreferrer">РБК Ростов ↗</a></div>
+<div class="choice"><h3>Как подписать два столбца диаграммы?</h3>
+<button type="button" aria-pressed="false" data-right="false"><span>А</span>Запасы угля в Ростовской области в 2023 и 2024 годах, млн тонн</button>
+<button type="button" aria-pressed="false" data-right="true"><span>Б</span>Добыча угля в Ростовской области за 2023 и 2024 годы, млн тонн</button>
+<p role="status" aria-live="polite"></p>
+<details><summary>Показать разбор</summary><p><b>Подходит Б.</b> За год добыли примерно на 400 тысяч тонн меньше, чем годом ранее. Разница рассчитана по округлённым данным. Размер запасов по ним определить нельзя.</p></details>
+</div></section>
+<section class="use"><p class="eyebrow">От выписки к слайду</p><h2>Составьте задание для ИИ</h2>
+<p>Выберите тему и скопируйте задание. Во Внятно.про вставьте текст в поле создания презентации и проверьте план. Для своей темы замените выписку и ссылку на источник.</p>
+<select id="topic" aria-label="Тема задания"><option value="0">Театр в Ярославле</option><option value="1">Пушкин</option><option value="2">Ростовская область</option></select>
+<textarea id="task" aria-label="Задание для нейросети" readonly>Готовлю выступление на тему «Фёдор Волков и Ярославль». Чем год основания театра отличается от года открытия здания? Подпиши фотографию здания отдельно. Дата самой съёмки неизвестна.
+
+Материал для слайда
+В 1750 году Фёдор Волков открыл театр в Ярославле. В 1911 году открылось новое здание по проекту Николая Спирина.
+Источник — Волковский театр, https://volkovteatr.ru/theatre/basic-information/
+
+Сначала предложи заголовок и один вывод для слушателя. Сохрани рядом источник. Если для вывода не хватает данных, напиши, что уточнить. Не добавляй факты от себя.</textarea>
+<div class="action"><button class="primary" id="copy" type="button">Скопировать задание</button><a class="button" href="https://vnyatno.pro/instrumenty/prezentaciya-iz-teksta?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=facts" target="_blank" rel="noopener">Создать презентацию по тексту ↗</a></div><p id="note" role="status"></p></section>
+</main>
+<footer>
+  <div>Внятно.про — ИИ для работы, учёбы и жизни.<br>Помогает создавать презентации, документы и таблицы на русском языке.</div>
+  <a href="https://github.com/yavleninma/vnyatno-ai">Все руководства и примеры ↗</a>
+</footer>
+<script>
+const prompts=["Готовлю выступление на тему «Фёдор Волков и Ярославль». Чем год основания театра отличается от года открытия здания? Подпиши фотографию здания отдельно. Дата самой съёмки неизвестна.\n\nМатериал для слайда\nВ 1750 году Фёдор Волков открыл театр в Ярославле. В 1911 году открылось новое здание по проекту Николая Спирина.\nИсточник — Волковский театр, https://volkovteatr.ru/theatre/basic-information/\n\nСначала предложи заголовок и один вывод для слушателя. Сохрани рядом источник. Если для вывода не хватает данных, напиши, что уточнить. Не добавляй факты от себя.","Готовлю выступление на тему «Пушкин в Михайловском». Что именно Пушкин написал в Михайловском? Сохрани уточнение о главах. Если материала мало, предложи вопрос для дальнейшего поиска.\n\nМатериал для слайда\nВ Михайловском Александр Пушкин работал над центральными главами романа «Евгений Онегин».\nИсточник — Пушкинский заповедник, https://pushkinland.ru/2018/lib/lexh18.php\n\nСначала предложи заголовок и один вывод для слушателя. Сохрани рядом источник. Если для вывода не хватает данных, напиши, что уточнить. Не добавляй факты от себя.","Готовлю выступление на тему «Уголь Ростовской области». Как менялась добыча угля в регионе? Предложи подпись к диаграмме, укажи годы и единицы. Обозначь, где расчёт по округлённым данным.\n\nМатериал для слайда\nВ Ростовской области за 2023 год добыли 5,4 млн тонн угля, за 2024 год — 5 млн тонн. В публикации значения округлены.\nИсточник — РБК Ростов, https://rostov.rbc.ru/rostov/freenews/684030b39a7947cfd5c27436\n\nСначала предложи заголовок и один вывод для слушателя. Сохрани рядом источник. Если для вывода не хватает данных, напиши, что уточнить. Не добавляй факты от себя."];
+const get=id=>document.getElementById(id);
+const cards=[...document.querySelectorAll('.choice')];
+const marks=document.querySelectorAll('.track span');
+cards.forEach((card,i)=>{
+const answers=card.querySelectorAll('button');
+for(const btn of answers)btn.addEventListener('click',()=>{
+for(const a of answers)a.setAttribute('aria-pressed',a===btn?'true':'false');
+const ok=btn.dataset.right==='true';
+marks[i].className=ok?'ok':'miss';
+card.querySelector('[role=status]').textContent=ok?'Верно.':'Проверьте ещё раз по выписке.';
+card.querySelector('details').open=true;
+get('count').textContent='Верно '+document.querySelectorAll('.track .ok').length+' из 3';
+});
+});
+const select=get('topic'),task=get('task');
+select.addEventListener('change',()=>{task.value=prompts[select.selectedIndex];get('note').textContent=''});
+get('copy').addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText(task.value);get('note').textContent='Задание скопировано.'}
+catch{task.focus();task.select();get('note').textContent='Текст выделен. Выберите «Копировать» в меню устройства.'}
+});
+</script></body></html>

@@ -4,6 +4,7 @@
 
 ## Практикум
 
+- [Как проверить факты в презентации с ИИ](https://yavleninma.github.io/presentation-demand-2026/facts.html) — три задания с источниками. Фёдор Волков и театр в Ярославле, Пушкин в Михайловском, добыча угля в Ростовской области. Ответы и задания для нейросети открыты всем.
 - [План доклада на 3, 5 или 10 минут](https://yavleninma.github.io/presentation-demand-2026/) — как отвести время на три слайда и обсуждение.
 - [Доклад в Word](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-talk.docx) — исходный материал о выручке и возвратах за второй квартал.
 - [Данные CSV](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter.csv) — суммы по месяцам в рублях.
