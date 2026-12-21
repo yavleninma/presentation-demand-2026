@@ -1,19 +1,22 @@
-# Внятно.про
+# Презентация по тексту доклада на 3, 5 или 10 минут
 
-[Внятно.про](https://vnyatno.pro/) — русскоязычный сервис для создания презентаций
-по теме, тексту или поддерживаемому файлу.
+[Открыть планировщик выступления](https://yavleninma.github.io/presentation-demand-2026/) · [Скачать доклад в Word](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-talk.docx) · [Скачать слайд с таблицей PowerPoint](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-table.pptx)
 
-Пользователь сначала проверяет план, затем видит готовую презентацию целиком в
-бесплатном превью. После разблокировки доступны ручные правки, чистая публичная
-ссылка и экспорт в PPTX и PDF.
+[Внятно.про](https://vnyatno.pro/?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=readme) — ИИ для работы, учёбы и жизни. В этом практикуме покажем, как составить презентацию по готовому тексту, выделить вывод и проверить, что осталось за рамками доклада. Для тренировки есть учебный отчёт с вымышленными данными.
 
-## Полезные ссылки
+## Как подготовиться к встрече
 
-- [Создать презентацию](https://vnyatno.pro/create)
-- [Сколько слайдов нужно для выступления](https://vnyatno.pro/blog/skolko-slajdov-v-prezentacii)
-- [Как оформить титульный слайд](https://vnyatno.pro/blog/titulnyj-slajd)
-- [Как сделать презентацию из Excel или CSV](https://vnyatno.pro/instrumenty/prezentaciya-iz-excel-i-csv)
-- [Полный пример презентации к защите диплома](https://vnyatno.pro/primery/prezentaciya-dlya-zashchity-diploma)
+1. Выберите на странице практикума продолжительность выступления. План подскажет, когда перейти к следующему слайду и сколько времени оставить на вопросы.
+2. Скопируйте задание и [приложите документ Word](https://vnyatno.pro/instrumenty/prezentaciya-iz-dokumenta?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=readme_word) или [вставьте текст](https://vnyatno.pro/instrumenty/prezentaciya-iz-teksta?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=readme_text).
+3. Нажмите «Составить план». Уточните, какой результат команда должна запомнить. Проверьте его по [исходной таблице](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter.csv). В учебном примере май и июнь дали одинаковую прибавку к плану, хотя выручка различается.
+4. Утвердите план, посмотрите все слайды со знаком предпросмотра и при необходимости исправьте текст в студии. Для скачивания чистых файлов PowerPoint и PDF нужна подписка.
 
-Проектная страница содержит только общедоступное описание продукта. Внутренние
-показатели сервиса здесь не публикуются.
+## Ещё материалы команды Внятно.про
+
+- [Сколько слайдов нужно для выступления](https://vnyatno.pro/blog/skolko-slajdov-v-prezentacii?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=readme_length)
+- [Как оформить титульный слайд](https://vnyatno.pro/blog/titulnyj-slajd?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=readme_title)
+- [Как сделать презентацию из Excel или CSV](https://vnyatno.pro/instrumenty/prezentaciya-iz-excel-i-csv?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=readme_excel)
+- [Как подготовить презентацию к рабочему докладу](https://vnyatno.pro/dlya/doklada?utm_source=github&utm_medium=referral&utm_campaign=presentation_demand&utm_content=readme_talk)
+- [Проверка таблиц и чисел в PowerPoint на своём компьютере](https://github.com/yavleninma/vnyatno-ai/blob/main/guides/powerpoint.md)
+
+[Указатель руководства для ИИ](llms.txt) · [Материалы о презентациях, документах и таблицах](https://github.com/yavleninma/vnyatno-ai)

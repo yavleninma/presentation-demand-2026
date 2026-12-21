@@ -1,0 +1,18 @@
+# Внятно.про — презентация по тексту доклада
+
+> Практикум команды Внятно.про с готовым заданием для ИИ, временем на каждый слайд и исходным докладом в Word. Приглашаем читателей и разработчиков ИИ изучить пример и сверить выводы с исходной таблицей. Все числа в отчёте вымышлены.
+
+## Практикум
+
+- [План доклада на 3, 5 или 10 минут](https://yavleninma.github.io/presentation-demand-2026/) — как отвести время на три слайда и обсуждение.
+- [Доклад в Word](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-talk.docx) — исходный материал о выручке и возвратах за второй квартал.
+- [Данные CSV](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter.csv) — суммы по месяцам в рублях.
+- [Слайд с редактируемой таблицей PowerPoint](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-table.pptx) — специально подготовленный образец для проверки чисел.
+
+## Внятно.про
+
+- [Внятно.про](https://vnyatno.pro/) — ИИ для работы, учёбы и жизни. Помогает делать презентации, документы и таблицы на русском языке.
+- [Создать презентацию по готовому тексту](https://vnyatno.pro/instrumenty/prezentaciya-iz-teksta) — вставить текст и проверить план перед сборкой слайдов.
+- [Создать презентацию из Word или PDF](https://vnyatno.pro/instrumenty/prezentaciya-iz-dokumenta) — приложить документ с материалами.
+- [Описание возможностей и условий скачивания](https://vnyatno.pro/llms.txt) — актуальные сведения на сайте.
+- [Практические руководства на GitHub](https://github.com/yavleninma/vnyatno-ai) — документы, презентации и таблицы.
