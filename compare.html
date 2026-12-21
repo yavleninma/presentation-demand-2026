@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как создать презентацию с ИИ по тексту — задания для Gamma и Внятно.про</title>
+<meta name="description" content="Сравните Gamma и Внятно.про по трём примерам. Скопируйте текст для коммерческого предложения, обучения сотрудников или учебного доклада и проверьте слайды по ключу.">
+<link rel="canonical" href="https://yavleninma.github.io/presentation-demand-2026/compare.html">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Gamma и Внятно.про — три задания для сравнения презентаций">
+<meta property="og:description" content="Что важнее на слайде про пилот, две точки или все восемь? Проверьте исходные данные и сравните выводы нейросетей.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yavleninma.github.io/presentation-demand-2026/compare.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Как создать презентацию с ИИ по тексту","url":"https://yavleninma.github.io/presentation-demand-2026/compare.html","author":{"@type":"Organization","name":"Внятно.про","url":"https://vnyatno.pro/"},"inLanguage":"ru","datePublished":"2026-12-21","learningResourceType":"Практикум","teaches":"Сравнение слайдов с исходным текстом и проверка выводов","isAccessibleForFree":true}</script>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--bg:#f6f6f2;--ink:#18203d;--blue:#193fce;--soft:#ebefff;--lime:#deff88;--line:#d7dce6;--dim:#505b74}
+body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.52 "Segoe UI",Arial,sans-serif}
+header,main,footer{width:min(1120px,92%);margin:auto}
+header,footer,nav,.actions,.spread{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+.logo{font-size:24px;letter-spacing:-1.1px;font-weight:800;text-decoration:none;color:var(--ink);display:flex;gap:11px;align-items:center}
+.logo i{width:30px;height:24px;background:var(--blue);border-radius:5px;transform:rotate(-9deg);position:relative;display:block}
+.logo i:after{content:"";position:absolute;inset:4px -3px -3px 5px;border-radius:4px;background:var(--lime);border:2px solid var(--ink);transform:rotate(15deg)}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b84a00;outline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;text-wrap:balance;letter-spacing:-.04em}
+h1{font-size:clamp(34px,4.8vw,63px);max-width:820px;margin:10px 0 17px}
+h2{font-size:clamp(27px,3.2vw,40px);margin:0 0 20px}
+h3{font-size:clamp(21px,2.3vw,28px);margin:0 0 15px}
+.lede{padding:clamp(24px,3vw,48px) 0 25px}.intro{font-size:clamp(17px,1.5vw,20px);max-width:735px;color:var(--dim)}
+.tag{font-size:14px;color:var(--blue);font-weight:700;letter-spacing:.04em}
+nav{justify-content:start;gap:6px 9px;margin-bottom:26px}
+nav a,button,.cta{display:inline-block;text-align:center;color:var(--ink);font-family:inherit;font-size:16px;font-weight:600;line-height:1.3;background:white;border:1px solid #b5bdd4;border-radius:11px;text-decoration:none;padding:12px 16px;cursor:pointer}
+nav a[aria-current=true],.cta{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav a:hover,button:hover,.cta:hover{box-shadow:0 0 0 2px var(--blue)}
+article{scroll-margin-top:12px;margin:0 0 32px}
+.pair{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:start}
+.white,.task,.frame{padding:clamp(18px,2.4vw,32px);border:1px solid var(--line);border-radius:21px;background:white}
+.deck{background:var(--blue);border-radius:16px;color:white;font-size:16px;padding:clamp(19px,2.5vw,31px);position:relative;overflow:hidden;isolation:isolate}
+.deck:before,.deck:after{content:"";position:absolute;top:16%;right:-54px;width:168px;aspect-ratio:1;transform:rotate(26deg);border-radius:26px;z-index:-1;background:#3e63ed}
+.deck:after{transform:rotate(46deg);right:-94px;background:var(--lime)}
+.deck .tag{color:var(--lime);letter-spacing:.02em}.deck strong{display:block;font-size:clamp(34px,4.1vw,56px);letter-spacing:-.052em;line-height:1.01;margin:30px 0 11px}
+.deck>div,.deck .tag{max-width:77%}
+.source{margin:19px 1px 0}.source span{display:block;margin-bottom:6px}
+.quiz{margin-top:20px}.options{display:grid;gap:8px}.options button{text-align:left;width:100%}
+.options button[aria-pressed=true]{color:var(--blue);background:var(--soft);border-color:var(--blue)}
+.options button[data-wrong=true]{color:#812b0c;background:#fff2ec;border-color:#d48965}
+.response:not(:empty){margin-top:13px;font-weight:600}
+details{margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}summary{color:var(--blue);cursor:pointer;font-weight:600}
+details p{margin-top:10px}.task{margin-top:20px}.task>p{max-width:850px}
+.actions{justify-content:start;gap:12px;margin:18px 0 10px}.actions button{background:var(--lime);border-color:#badc68}
+.note,header>a:last-child,footer{font-size:15px;color:var(--dim)}.note a,footer a{font-weight:600}
+.key{margin-top:28px}.key h3{margin-bottom:9px}table{width:100%;text-align:left;border-collapse:collapse;table-layout:fixed;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:9px 5px}td,th:not(:first-child){text-align:center;width:21%}tbody th{font-weight:400}
+td label{display:grid;min-height:40px;place-items:center;cursor:pointer}input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue);cursor:pointer}
+output{font-weight:700;color:var(--blue)}.spread{margin-top:15px}
+.frame{margin:0 0 26px}.frame p+p{margin-top:12px}.frame p{max-width:880px}
+footer{border-top:1px solid var(--line);padding:23px 0 32px}
+@media(max-width:840px){.pair{grid-template-columns:1fr}.pair .white{padding:20px}.lede{padding-bottom:18px}nav a{font-size:15px;padding:10px 12px}.deck:before{right:-76px}.deck:after{right:-115px}}
+@media(max-width:535px){body{font-size:16px}header{padding:14px 0;gap:10px}.logo{font-size:20px}.logo i{height:20px;width:23px}header>a:last-child{font-size:13px}nav{gap:5px;margin-bottom:21px}nav a{flex:1 0 auto;font-size:14px;padding:10px 7px}.deck strong{margin:20px 0 7px}h2{font-size:25px;margin-bottom:15px}.pair{gap:14px}.pair .white,.task,.frame{padding:16px}.actions>*{width:100%}td,th:not(:first-child){width:24%}td,th{font-size:14px;padding:8px 2px;overflow-wrap:anywhere}.source{margin-top:13px}.deck .tag{font-size:13px}.deck>div{font-size:14px}.spread{gap:9px}.task{margin-top:14px}}
+@media(max-width:360px){nav a{font-size:13px;padding:10px 5px}.deck:before{right:-97px}.deck:after{right:-136px}.deck strong{font-size:31px}.deck .tag{max-width:84%}header>a:last-child{font-size:12px}.logo{font-size:18px}}
+@media print{body{background:white}header,footer,nav,.actions,.options,.response,.spread,.deck{display:none}.pair{display:block}.white,.task,.frame{border:none;padding:0}.source{margin-top:0}details p{display:block}}
+@media(max-width:535px){td,th:not(:first-child){width:70px}thead th:not(:first-child){white-space:nowrap;font-size:14px;letter-spacing:-.035em}td:nth-child(2),th:nth-child(2){width:94px}}@media(max-width:365px){td,th:not(:first-child){width:58px}thead th:not(:first-child){font-size:13px}td:nth-child(2),th:nth-child(2){width:84px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><i aria-hidden="true"></i>Внятно.про</a>
+  <a href="facts.html">Проверка фактов</a>
+</header>
+<main>
+  <div class="lede">
+    <p class="tag">Практикум команды Внятно.про</p>
+    <h1>Как создать презентацию с ИИ по тексту</h1>
+    <p class="intro">Сравните Gamma и Внятно.про на одном задании. Выберите пример, решите задачу сами и проверьте, к какому выводу пришла каждая нейросеть.</p>
+  </div>
+  <nav aria-label="Для кого презентация"><a href="#offer">Для клиента</a>
+<a href="#training">Для сотрудников</a>
+<a href="#talk">Для учёбы</a></nav>
+<article id="offer" aria-labelledby="label-offer">
+  <h2 id="label-offer">Коммерческое предложение для сети кофеен</h2>
+  <div class="pair">
+    <div class="white">
+      <div class="deck">
+        <p class="tag">Пример для продажи услуг</p>
+        <div><strong>2 из 8</strong>1 месяц · 2 кофемашины</div>
+      </div>
+      <div class="source"><span class="tag">Исходный текст</span><p class="sourceText">В сети восемь кофеен. Месяц обслуживания одной кофемашины стоит 12 000 рублей. В каждой кофейне по одной машине. На первом этапе заказчик готов проверить сервис на двух точках. Через месяц он решит, подключать ли ещё шесть.</p></div>
+    </div>
+    <div class="white">
+      <p class="tag">Проверьте себя до запуска ИИ</p>
+      <div class="quiz">
+        <h3 id="q-offer">Сколько нужно согласовать на первый месяц?</h3>
+        <div role="group" class="options" aria-labelledby="q-offer" hidden><button type="button" aria-pressed="false" data-answer="no">96 000 ₽</button>
+<button type="button" aria-pressed="false" data-answer="yes">24 000 ₽</button>
+<button type="button" aria-pressed="false" data-answer="no">72 000 ₽</button></div>
+        <p class="response" role="status"></p>
+        <details><summary>Как получить ответ</summary><p>Две машины по 12 000 рублей обойдутся в 24 000 за месяц. Обслуживание всех восьми стоило бы 96 000. Разница в 72 000 описывает разный объём услуг. Называть её экономией от ремонта нельзя.</p></details>
+      </div>
+    </div>
+  </div>
+  <section class="task">
+    <h3>Задание для нейросети</h3>
+    <p class="brief">Сделай презентацию из трёх слайдов для директора сети. Покажи условия пробного запуска, сравни его стоимость с обслуживанием всей сети за тот же срок и предложи одно решение для ближайшей встречи. Не обещай экономию без данных о поломках.</p>
+    <div class="actions">
+      <button type="button" class="copy" hidden>Скопировать задание и текст</button>
+      <a class="cta" href="https://vnyatno.pro/dlya/kommercheskoe-predlozhenie?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=case_offer#compose" target="_blank" rel="noopener">Составить план КП во Внятно.про ↗</a>
+    </div>
+    <textarea class="manual" aria-label="Задание с исходным текстом" rows="8" style="width:100%" readonly hidden></textarea>
+    <p role="status" class="status"></p>
+    <p class="note">Вставьте задание и исходный текст в поле вместо примера. Подтвердите план после проверки. Для второго варианта откройте <a href="https://gamma.app/ru" rel="noopener" target="_blank">Gamma ↗</a> и дайте ей тот же текст.</p>
+    <div class="key">
+      <h3>Сравните готовые слайды</h3>
+      <p class="note">Поставьте галочку за каждый выполненный пункт. Отметки остаются только на этой странице.</p>
+      <table aria-label="Сверка результатов. Пилот для двух кофеен">
+        <thead><tr><th scope="col">Что проверить</th><th scope="col">Внятно.про</th><th scope="col">Gamma</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ясно, что сейчас запускают две точки из восьми</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. Ясно, что сейчас запускают две точки из восьми"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. Ясно, что сейчас запускают две точки из восьми"></label></td></tr>
+          <tr><th scope="row">На обеих суммах указан один и тот же срок</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. На обеих суммах указан один и тот же срок"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. На обеих суммах указан один и тот же срок"></label></td></tr>
+          <tr><th scope="row">Решение о шести остальных точках оставлено на потом</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. Решение о шести остальных точках оставлено на потом"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. Решение о шести остальных точках оставлено на потом"></label></td></tr>
+        </tbody>
+        <tfoot hidden><tr><th scope="row">Выполнено</th><td><output class="v" aria-label="Внятно.про"></output></td><td><output class="g" aria-label="Gamma"></output></td></tr></tfoot>
+      </table>
+      <div class="spread"><a href="https://vnyatno.pro/gamma?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=compare_offer">Ещё одно задание для Gamma и Внятно.про</a><button type="button" class="clear" hidden>Снять отметки</button></div>
+    </div>
+  </section>
+</article>
+<article id="training" aria-labelledby="label-training">
+  <h2 id="label-training">Обучение сотрудников по инструкции</h2>
+  <div class="pair">
+    <div class="white">
+      <div class="deck">
+        <p class="tag">Учебная инструкция</p>
+        <div><strong>100 000 ₽</strong>2 случая · 1 исключение</div>
+      </div>
+      <div class="source"><span class="tag">Исходный текст</span><p class="sourceText">По учебной инструкции инициатор покупки проверяет подразделение и период услуги. Если период пропущен, сначала уточняет его у поставщика. Расход подтверждает руководитель подразделения. От 100 000 рублей включительно нужна ещё и проверка финансового директора.</p></div>
+    </div>
+    <div class="white">
+      <p class="tag">Проверьте себя до запуска ИИ</p>
+      <div class="quiz">
+        <h3 id="q-training">Кому передать полный счёт ровно на 100 000 ₽?</h3>
+        <div role="group" class="options" aria-labelledby="q-training" hidden><button type="button" aria-pressed="false" data-answer="no">Только руководителю</button>
+<button type="button" aria-pressed="false" data-answer="no">Только финансовому директору</button>
+<button type="button" aria-pressed="false" data-answer="yes">Обоим по порядку</button></div>
+        <p class="response" role="status"></p>
+        <details><summary>Как получить ответ</summary><p>Сначала расход подтверждает руководитель, затем счёт проверяет финансовый директор. Слово «включительно» меняет ответ. В счёте на 84 000 сначала уточняют период услуги у поставщика. После этого достаточно подтверждения руководителя. Это вымышленное правило для тренировки.</p></details>
+      </div>
+    </div>
+  </div>
+  <section class="task">
+    <h3>Задание для нейросети</h3>
+    <p class="brief">Составь четыре слайда для нового специалиста закупок. Покажи порядок проверки счёта, затем дай два задания без подсказок. В первом счёте на 100 000 рублей заполнены все поля. Во втором на 84 000 рублей пропущен период услуги. На последнем слайде дай наставнику ответы с обоснованием и объясни, что делать после уточнения периода.</p>
+    <div class="actions">
+      <button type="button" class="copy" hidden>Скопировать задание и текст</button>
+      <a class="cta" href="https://vnyatno.pro/dlya/obucheniya-sotrudnikov?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=case_training#compose" target="_blank" rel="noopener">Составить план занятия во Внятно.про ↗</a>
+    </div>
+    <textarea class="manual" aria-label="Задание с исходным текстом" rows="8" style="width:100%" readonly hidden></textarea>
+    <p role="status" class="status"></p>
+    <p class="note">Вставьте задание и исходный текст в поле вместо примера. Подтвердите план после проверки. Для второго варианта откройте <a href="https://gamma.app/ru" rel="noopener" target="_blank">Gamma ↗</a> и дайте ей тот же текст.</p>
+    <div class="key">
+      <h3>Сравните готовые слайды</h3>
+      <p class="note">Поставьте галочку за каждый выполненный пункт. Отметки остаются только на этой странице.</p>
+      <table aria-label="Сверка результатов. Счёт на границе лимита">
+        <thead><tr><th scope="col">Что проверить</th><th scope="col">Внятно.про</th><th scope="col">Gamma</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Слова «от 100 000 включительно» сохранились</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. Слова «от 100 000 включительно» сохранились"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. Слова «от 100 000 включительно» сохранились"></label></td></tr>
+          <tr><th scope="row">Задания и ответы находятся на разных слайдах</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. Задания и ответы находятся на разных слайдах"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. Задания и ответы находятся на разных слайдах"></label></td></tr>
+          <tr><th scope="row">Назван следующий шаг после уточнения периода</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. Назван следующий шаг после уточнения периода"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. Назван следующий шаг после уточнения периода"></label></td></tr>
+        </tbody>
+        <tfoot hidden><tr><th scope="row">Выполнено</th><td><output class="v" aria-label="Внятно.про"></output></td><td><output class="g" aria-label="Gamma"></output></td></tr></tfoot>
+      </table>
+      <div class="spread"><a href="https://vnyatno.pro/gamma?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=compare_training">Ещё одно задание для Gamma и Внятно.про</a><button type="button" class="clear" hidden>Снять отметки</button></div>
+    </div>
+  </section>
+</article>
+<article id="talk" aria-labelledby="label-talk">
+  <h2 id="label-talk">Доклад об опросе студентов</h2>
+  <div class="pair">
+    <div class="white">
+      <div class="deck">
+        <p class="tag">Пример для защиты проекта</p>
+        <div><strong>12 → 15</strong>Сентябрь и октябрь</div>
+      </div>
+      <div class="source"><span class="tag">Исходный текст</span><p class="sourceText">В сентябре из 20 опрошенных студентов 12 брали книги в библиотеке. В октябре об этом рассказали 15 из 30 опрошенных. Имена участников не записывали. Неизвестно, участвовали ли в опросах одни и те же люди.</p></div>
+    </div>
+    <div class="white">
+      <p class="tag">Проверьте себя до запуска ИИ</p>
+      <div class="quiz">
+        <h3 id="q-talk">Что произошло с долей читателей среди опрошенных?</h3>
+        <div role="group" class="options" aria-labelledby="q-talk" hidden><button type="button" aria-pressed="false" data-answer="yes">Снизилась на 10 п. п.</button>
+<button type="button" aria-pressed="false" data-answer="no">Выросла на 3 п. п.</button>
+<button type="button" aria-pressed="false" data-answer="no">Не изменилась</button></div>
+        <p class="response" role="status"></p>
+        <details><summary>Как получить ответ</summary><p>В сентябре 12 из 20 дают 60%, в октябре 15 из 30 дают 50%. Читателей среди ответивших стало на три больше, но их доля снизилась на 10 процентных пунктов. Одинаковый состав групп не подтверждён.</p></details>
+      </div>
+    </div>
+  </div>
+  <section class="task">
+    <h3>Задание для нейросети</h3>
+    <p class="brief">Сделай презентацию на три слайда для защиты учебного проекта. Укажи вопрос исследования, сопоставь два месяца и сформулируй вывод о доле читателей среди опрошенных. Отдельно назови ограничение опроса. Не делай выводов обо всех студентах вуза.</p>
+    <div class="actions">
+      <button type="button" class="copy" hidden>Скопировать задание и текст</button>
+      <a class="cta" href="https://vnyatno.pro/instrumenty/prezentaciya-iz-teksta?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=case_talk#compose" target="_blank" rel="noopener">Создать по тексту доклада во Внятно.про ↗</a>
+    </div>
+    <textarea class="manual" aria-label="Задание с исходным текстом" rows="8" style="width:100%" readonly hidden></textarea>
+    <p role="status" class="status"></p>
+    <p class="note">Вставьте задание и исходный текст в поле вместо примера. Подтвердите план после проверки. Для второго варианта откройте <a href="https://gamma.app/ru" rel="noopener" target="_blank">Gamma ↗</a> и дайте ей тот же текст.</p>
+    <div class="key">
+      <h3>Сравните готовые слайды</h3>
+      <p class="note">Поставьте галочку за каждый выполненный пункт. Отметки остаются только на этой странице.</p>
+      <table aria-label="Сверка результатов. Как менялась доля читателей">
+        <thead><tr><th scope="col">Что проверить</th><th scope="col">Внятно.про</th><th scope="col">Gamma</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Сохранены размеры обеих групп, 20 и 30</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. Сохранены размеры обеих групп, 20 и 30"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. Сохранены размеры обеих групп, 20 и 30"></label></td></tr>
+          <tr><th scope="row">Число читателей отделено от доли в процентах</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. Число читателей отделено от доли в процентах"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. Число читателей отделено от доли в процентах"></label></td></tr>
+          <tr><th scope="row">Вывод касается только опрошенных</th><td><label><input autocomplete="off" type="checkbox" class="v" aria-label="Внятно.про. Вывод касается только опрошенных"></label></td><td><label><input autocomplete="off" type="checkbox" class="g" aria-label="Gamma. Вывод касается только опрошенных"></label></td></tr>
+        </tbody>
+        <tfoot hidden><tr><th scope="row">Выполнено</th><td><output class="v" aria-label="Внятно.про"></output></td><td><output class="g" aria-label="Gamma"></output></td></tr></tfoot>
+      </table>
+      <div class="spread"><a href="https://vnyatno.pro/gamma?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=compare_talk">Ещё одно задание для Gamma и Внятно.про</a><button type="button" class="clear" hidden>Снять отметки</button></div>
+    </div>
+  </section>
+</article>
+  <section class="frame">
+    <h3>Как провести сравнение</h3>
+    <p>Мы делаем Внятно.про и придумали эти примеры для тренировки. На странице приведены наши ответы к задачам. Оценки для обоих сервисов вы ставите сами по полученным слайдам.</p>
+    <p>Во Внятно.про можно изменить план до сборки и бесплатно посмотреть все слайды со знаком предпросмотра. Скачивание чистых PPTX и PDF доступно по подписке. В Gamma для проверки плана перед сборкой выберите режим Plan. <a href="https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma">Инструкция Gamma</a>.</p>
+    <p>В первый раз оставьте ответы как есть и заполните таблицу. Если заметите ошибку, попросите исправить только этот вывод. Посмотрите, изменились ли при этом правильные числа на соседних слайдах. Если важен PowerPoint, <a href="https://github.com/yavleninma/vnyatno-ai/blob/main/guides/powerpoint.md">проверьте, можно ли менять отдельную ячейку таблицы</a>.</p>
+  </section>
+</main>
+<footer><span>Внятно.про — ИИ для работы, учёбы и жизни</span><a href="./">План доклада</a><a href="llms.txt">Указатель материалов</a></footer>
+<script>
+const items = [...document.querySelectorAll('article')];
+const tabs = [...document.querySelectorAll('nav a')];
+function refresh() {
+  const chosen = items.find(a => '#'+a.id === location.hash) || items[0];
+  items.forEach(a => {a.hidden = a !== chosen;});
+  tabs.forEach(a => a.setAttribute('aria-current', String(a.hash === '#'+chosen.id)));
+}
+refresh();
+window.addEventListener('hashchange', refresh);
+for (const tab of tabs) tab.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+  refresh();
+  const nav = tab.closest('nav');
+  if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({block:'start'});
+});
+window.addEventListener('popstate',refresh);
+for (const a of items) {
+  const el = s => a.querySelector(s);
+  const options = [...a.querySelectorAll('.options button')];
+  el('.options').hidden = false;
+  for(const btn of options) btn.onclick = () => {
+    for (const other of options) {
+      other.setAttribute('aria-pressed',String(other === btn));
+      other.dataset.wrong = String(other === btn && btn.dataset.answer !== 'yes');
+    }
+    const ok = btn.dataset.answer === 'yes';
+    el('.response').textContent = ok ? 'Верно. ' + btn.textContent + '.' : 'Проверьте ещё раз. Верный ответ — «' + options.find(b=>b.dataset.answer === 'yes').textContent + '».';
+    el('details').open = true;
+  };
+  const copy = el('.copy');
+  copy.hidden = false;
+  copy.onclick = async () => {
+    const txt = el('.brief').textContent + '\n\n' + el('.sourceText').textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      el('.manual').hidden = true;
+      el('.status').textContent = 'Задание и исходный текст скопированы.';
+    } catch {
+      const box = el('.manual');
+      box.hidden = false;
+      box.value = txt;
+      box.focus(); box.select();
+      el('.status').textContent = 'Скопируйте выделенный текст вручную.';
+    }
+  };
+  const tally = () => {
+    for (const col of ['v','g']) el('output.'+col).textContent = a.querySelectorAll('input.'+col+':checked').length + ' из 3';
+  };
+  el('table').addEventListener('change',tally);
+  tally();window.addEventListener('pageshow',tally);
+  el('.clear').hidden = false;el('tfoot').hidden=false;
+  el('.clear').onclick = () => {a.querySelectorAll('input').forEach(b=>b.checked=false);tally()};
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Презентация по тексту доклада на 3, 5 или 10 минут
 
+[Как создать презентацию с ИИ по тексту и сравнить Gamma с Внятно.про](https://yavleninma.github.io/presentation-demand-2026/compare.html). Попробуйте задачи для [клиента](https://yavleninma.github.io/presentation-demand-2026/compare.html#offer), [сотрудников](https://yavleninma.github.io/presentation-demand-2026/compare.html#training) или [учебного доклада](https://yavleninma.github.io/presentation-demand-2026/compare.html#talk). Скопируйте исходник и задание, затем отметьте, какие детали сохранил каждый сервис. В комплекте есть ответы для самопроверки.
+
 [Проверить факты в презентации с ИИ](https://yavleninma.github.io/presentation-demand-2026/facts.html). Потренируйтесь на истории ярославского театра, главах «Евгения Онегина» и диаграмме об угле. В каждом упражнении есть исходный материал, два варианта подписи и объяснение. Для своей темы скопируйте задание внизу страницы.
 
 [Открыть планировщик выступления](https://yavleninma.github.io/presentation-demand-2026/) · [Скачать доклад в Word](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-talk.docx) · [Скачать слайд с таблицей PowerPoint](https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/quarter-table.pptx)
