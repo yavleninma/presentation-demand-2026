@@ -51,7 +51,7 @@ function show(filter) {
 function render(demo) {
   const tables = slides.filter(test.tables);
   const drawings = slides.filter(needCheck);
-  el("resultTitle").textContent = demo ? "Учебный отчёт" : "Ваш PPTX";
+  el("resultTitle").textContent = demo === "pdf" ? "Две страницы из PDF" : demo ? "Отчёт с таблицей" : "Ваш PPTX";
   el("totals").textContent = "Всего слайдов — " + slides.length +
     ". С таблицами — " + tables.length + ". С заметками — " + slides.filter(s => s.notes).length + ".";
   const parts = [];
@@ -63,6 +63,11 @@ function render(demo) {
   }
   if (drawings.length) parts.push("Начните проверку картинок со слайда № " + drawings[0].number +
     ". Есть изображение, но текстовых фигур, таблиц и диаграмм не найдено.");
+  if (demo === "pdf" && drawings.length === 2 && !tables.length) {
+    parts.length = 0;
+    parts.push("Обе страницы — картинки. План за июнь виден на первом слайде, но курсор в ячейку поставить нельзя. Откройте заметки к слайду, чтобы скопировать число.");
+  }
+  el("compareFiles").hidden = !demo;
   el("advice").textContent = parts.join(" ");
   el("results").hidden = false;
   show("all");
@@ -82,13 +87,13 @@ function clear() {
 async function run(file, demo) {
   clear();
   const status = el("status");
-  const controls = [el("try"), el("choose")];
+  const controls = [el("try"), el("choose"), el("pdfDemo"), el("tableDemo")];
   for (const b of controls) b.disabled = true;
   status.textContent = "Читаем структуру слайдов…";
   try {
     if (demo) {
       try {
-        const response = await fetch("./otchet-po-zametkam.pptx", {credentials:"omit", signal:AbortSignal.timeout(18000)});
+        const response = await fetch(demo === "pdf" ? "./quarter-review.pptx" : "./otchet-po-zametkam.pptx", {credentials:"omit", signal:AbortSignal.timeout(18000)});
         if (!response.ok) throw Error();
         file = await response.blob();
       } catch {
@@ -103,6 +108,7 @@ async function run(file, demo) {
   } catch (error) {
     status.className = "error";
     status.textContent = error.message;
+    if (demo) status.scrollIntoView({block:"center"});
   } finally {
     for (const b of controls) b.disabled = false;
   }
@@ -114,7 +120,9 @@ el("pick").onchange = event => {
   const file = event.target.files[0];
   if (file) run(file, false);
 };
-el("try").onclick = () => run(null, true);
+el("try").onclick = el("tableDemo").onclick = () => run(null, "table");
+el("pdfDemo").onclick = () => run(null, "pdf");
+el("examples").hidden = false;
 el("filters").onclick = event => {
   const filter = event.target.dataset.show;
   if (filter) show(filter);

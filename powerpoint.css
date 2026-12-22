@@ -89,3 +89,7 @@ footer{padding:22px 0 45px;border-top:1px solid var(--line)}
   .filters button{padding:8px 11px;font-size:14px}
   #rows tbody td{font-size:14px;padding:10px 6px}
 }
+
+#examples{margin-top:22px}
+#pdf li+li{margin-top:10px}
+#pdf li{padding-left:4px}

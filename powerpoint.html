@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Как проверить PPTX из Gamma и других нейросетей — Внятно.про</title>
-<meta name="description" content="Найдите в презентации PowerPoint слайды с таблицами, картинками, текстом и заметками. Проверка PPTX в вашем браузере, без отправки файла. Есть пример на три слайда.">
+<meta name="description" content="Найдите в презентации PowerPoint слайды с таблицами, картинками, текстом и заметками. Проверка PPTX в вашем браузере, без отправки файла. Есть примеры с редактируемой таблицей и после конвертации PDF.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yavleninma.github.io/presentation-demand-2026/powerpoint.html">
 <link rel="alternate" href="llms.txt" type="text/plain" title="Указатель материалов">
@@ -14,13 +14,13 @@
 <meta property="og:url" content="https://yavleninma.github.io/presentation-demand-2026/powerpoint.html">
 <meta property="og:title" content="Что можно изменить в PowerPoint после экспорта из Gamma?">
 <meta property="og:description" content="Проверьте, где в файле PPTX настоящая таблица, где рисунок и на каких слайдах есть заметки докладчика.">
-<link rel="stylesheet" href="powerpoint.css">
-<script type="module" src="powerpoint.js"></script>
+<link rel="stylesheet" href="powerpoint.css?v=2">
+<script type="module" src="powerpoint.js?v=2"></script>
 </head>
 <body>
 <header>
   <a href="./" class="wordmark"><i aria-hidden="true"></i>Внятно.про</a>
-  <nav aria-label="Практикум"><a href="compare.html">Сравнить сервисы</a><a href="#gamma">Экспорт из Gamma</a></nav>
+  <nav aria-label="Практикум"><a href="compare.html">Сравнить сервисы</a><a href="#gamma">Экспорт из Gamma</a><a href="#pdf">Из PDF в PPTX</a></nav>
 </header>
 <main>
   <section class="hero" aria-labelledby="headline">
@@ -61,6 +61,7 @@
     <div id="rows"></div>
     <p class="detail">Фильтр «Проверить картинки» оставляет слайды с изображением без отдельных текстовых фигур, таблиц и диаграмм. В колонке «Текст» считаем непустые фигуры с текстом. Ячейки, подписи внутри диаграмм, фон и образец слайда туда не входят. В колонке «Заметки» отмечаем текст докладчика. Скрытые слайды включены в нумерацию.</p>
     <p><a href="https://vnyatno.pro/instrumenty/peredelat-prezentaciyu?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=pptx_remake#primer-pptx">Как переделать презентацию по слайдам и заметкам во Внятно.про&nbsp;↗</a></p>
+    <p id="compareFiles" hidden><a href="#pdf">Сравнить два учебных PPTX ↓</a></p>
   </section>
   <section id="manual" class="lesson">
     <p class="kicker">Проверка за одну правку</p>
@@ -72,6 +73,21 @@
       <li>Сверьте итог на первом слайде и в заметках. Теперь превышение за квартал составляет 150 тысяч рублей. Выручка осталась прежней.</li>
     </ol>
     <p>Инструмент показывает типы объектов в файле. Он не читает текст на картинках, не проверяет расчёты и не определяет, разрешено ли редактирование. Проверьте нужную ячейку в PowerPoint, даже если на слайде нашлась таблица.</p>
+  </section>
+  <section id="pdf" class="lesson">
+    <p class="kicker">Два файла с одними данными</p>
+    <h2>Почему в презентации из PDF нельзя изменить ячейку?</h2>
+    <p>В июне отдел планировал получить 1 450 тысяч рублей. Посмотрите, где это число можно исправить в PowerPoint. В <a href="otchet-po-zametkam.pptx" download>отчёте на три слайда</a> оно стоит в ячейке на втором слайде. В <a href="quarter-review.pptx" download>презентации из PDF</a> то же число видно на первом слайде. Вся страница там стала одной картинкой.</p>
+    <div class="actions" id="examples" hidden>
+      <button id="pdfDemo">Проверить PPTX из PDF</button>
+      <button class="secondary" id="tableDemo">Проверить PPTX с таблицей</button>
+    </div>
+    <p>Сравните столбцы «Таблицы» и «Картинки». В файле из PDF таблиц PowerPoint нет. Оба слайда содержат по одной картинке, а текст страниц сохранился в заметках докладчика. Если исходник состоит из сканов без текстового слоя, заметки будут пустыми.</p>
+    <h3>Какой способ подойдёт для вашего PDF</h3>
+    <ul>
+      <li>Чтобы показать документ в исходном виде, <a href="https://vnyatno.pro/instrumenty/pdf-v-prezentaciyu?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=pptx_pdf_copy#pdf-example">переведите PDF в PowerPoint</a> в браузере. Каждая страница станет отдельным слайдом. Попробуйте на <a href="https://github.com/yavleninma/vnyatno-ai/blob/main/case/quarter-review.pdf">учебном PDF</a>.</li>
+      <li>Чтобы сократить доклад и изменить заголовки, <a href="https://vnyatno.pro/instrumenty/prezentaciya-iz-dokumenta?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=pptx_pdf_plan">соберите новые слайды из Word или PDF с ИИ</a> во Внятно.про. Проверьте, что в план попали ключевые выводы. Числа и единицы измерения сверьте с оригиналом.</li>
+    </ul>
   </section>
   <section id="gamma" class="lesson">
     <h2>Как выгрузить презентацию из Gamma в PowerPoint</h2>
