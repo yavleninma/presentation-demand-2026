@@ -93,3 +93,17 @@ footer{padding:22px 0 45px;border-top:1px solid var(--line)}
 #examples{margin-top:22px}
 #pdf li+li{margin-top:10px}
 #pdf li{padding-left:4px}
+#finder{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(190px,255px) 1fr;column-gap:28px;align-items:center}
+#finder label{font-weight:650;grid-column:1/-1;margin-bottom:7px}
+#number{font:inherit;font-variant-numeric:tabular-nums;border:1px solid #7785a2;border-radius:9px;padding:11px 13px;width:100%;color:var(--ink);background:white}
+#finder #matches{margin:0;color:#163796;font-weight:600;max-height:126px;overflow:auto}
+#finder #format{grid-column:1/-1;margin-top:12px;max-width:890px}
+#word li{overflow-wrap:anywhere}
+#word li+li{margin-top:12px}
+#wordDemo{margin-top:18px}
+#matches{overflow-wrap:normal;text-wrap:balance}
+@media(max-width:650px){
+  #finder{grid-template-columns:100%}
+  #finder #matches:not(:empty){margin-top:12px}
+  #wordDemo{padding:12px;font-size:16px}
+}

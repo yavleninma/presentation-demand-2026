@@ -1,5 +1,6 @@
 // PPTX читается в памяти. Из архива распаковываются только XML презентации,
-// самих слайдов, заметок и связей. Текст и пути не попадают в результат.
+// самих слайдов, заметок и связей. Для поиска можно отдельно собрать
+// цифровые записи без окружающего текста. Пути из файла не возвращаем.
 const MiB = 1024 * 1024;
 const invalid = "Не удалось прочитать структуру PPTX. Сохраните копию в PowerPoint и выберите её.";
 const locked = "Поддерживается только PPTX без пароля. Выберите другой файл.";
@@ -167,7 +168,36 @@ function objects(root) {
   return found;
 }
 
-function hasText(shape, notes = false) {
+// Пробел в числе может быть обычным, тонким или неразрывным.
+// Строки разных ячеек и абзацев не должны склеиваться в одно число.
+const groups = /\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3}(?!\d))+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g;
+function key(s) {
+  return s.replace(/[ \u00a0\u2009\u202f]/g, "").replace(",", ".");
+}
+
+export function numberKey(input) {
+  const value = input.trim();
+  const match = value.match(groups);
+  return match?.[0] === value ? key(value) : "";
+}
+
+function readNumbers(body, target, budget, notes = false) {
+  if (!body || !target) return;
+  for (const para of children(body)) {
+    if (!is(para, a, "p")) continue;
+    const text = children(para).map(run => {
+      if (is(run, a, "r") || (!notes && is(run, a, "fld"))) return child(run, a, "t")?.textContent ?? "";
+      return "\n";
+    }).join("").replace(/[\u200b\u2060\ufeff]/g, "");
+    for (const [token] of text.matchAll(groups)) {
+      if (token.length > 48) continue;
+      if (--budget.left < 0) return;
+      target.add(key(token));
+    }
+  }
+}
+
+function hasText(shape, notes = false, target, budget) {
   if (!is(shape, p, "sp")) return false;
   if (notes) {
     const ph = child(child(child(shape, p, "nvSpPr"), p, "nvPr"), p, "ph");
@@ -178,20 +208,32 @@ function hasText(shape, notes = false) {
   const runs = Array.from(body.getElementsByTagNameNS("*", "t"))
     .filter(t => is(t, a, "t") && !(notes && is(t.parentNode, a, "fld")));
   const text = runs.map(t => t.textContent).join("").replace(/[\u200b\u2060\ufeff]/g, "").trim();
-  return Boolean(text) && !(notes && /^(?:click to add notes|щ[её]лкните,? чтобы добавить заметки|заметки к слайду)$/i.test(text));
+  if (!text || (notes && /^(?:click to add notes|щ[её]лкните,? чтобы добавить заметки|заметки к слайду)$/i.test(text))) return false;
+  readNumbers(body, target, budget, notes);
+  return true;
 }
 
-async function inspectSlide(xml, path, number) {
+async function inspectSlide(xml, path, number, budget) {
   const slide = await xml(path);
   check(is(slide, p, "sld"));
   const result = { number, text: 0, tables: 0, charts: 0, pictures: 0, notes: false,
     hidden: /^(?:0|false|off)$/i.test(slide.getAttribute("show")) };
+  const numbers = budget && {text: new Set(), table: new Set(), notes: new Set()};
+  if (numbers) result.numbers = numbers;
   for (const shape of objects(slide)) {
-    if (hasText(shape)) result.text++;
+    if (hasText(shape, false, numbers?.text, budget)) result.text++;
     else if (is(shape, p, "pic")) result.pictures++;
     else if (is(shape, p, "graphicFrame")) {
       const content = child(child(shape, a, "graphic"), a, "graphicData");
-      if (child(content, a, "tbl")) result.tables++;
+      const table = child(content, a, "tbl");
+      if (table) {
+        result.tables++;
+        if (numbers) {
+          for (const cell of table.getElementsByTagNameNS("*", "tc")) {
+            if (is(cell, a, "tc")) readNumbers(child(cell, a, "txBody"), numbers.table, budget);
+          }
+        }
+      }
       if (child(content, c, "chart")) result.charts++;
     }
   }
@@ -200,13 +242,15 @@ async function inspectSlide(xml, path, number) {
   if (parts.size) {
     const notes = await xml(parts.values().next().value);
     check(is(notes, p, "notes"));
-    result.notes = objects(notes).some(shape => hasText(shape, true));
+    for (const shape of objects(notes)) {
+      if (hasText(shape, true, numbers?.notes, budget)) result.notes = true;
+    }
   }
   return result;
 }
 
 /** @param {Blob} file Локальный файл PPTX, до 40 МиБ и 200 слайдов. */
-export async function inspectPptx(file) {
+export async function inspectPptx(file, {withNumbers = false} = {}) {
   try {
     check(file?.size && typeof file.arrayBuffer === "function", "Выберите непустой файл PPTX.");
     check(file.size <= 40 * MiB, "Выберите PPTX размером до 40 МиБ.");
@@ -219,12 +263,14 @@ export async function inspectPptx(file) {
     check(list.length <= 200, "Выберите презентацию, в которой не больше 200 слайдов.");
     const targets = await relationships(xml, main, "slide");
     const slides = [];
+    const budget = withNumbers ? {left: 100000} : null;
     for (const item of list) {
       const id = r.map(ns => item.getAttributeNS(ns, "id")).find(Boolean);
       const path = targets.get(id);
       check(path && targets.delete(id));
-      slides.push(await inspectSlide(xml, path, slides.length + 1));
+      slides.push(await inspectSlide(xml, path, slides.length + 1, budget));
     }
+    if (budget && budget.left < 0) for (const s of slides) delete s.numbers;
     return slides;
   } catch (error) {
     // Не показываем ни фрагментов содержимого, ни путей из файла.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Как проверить PPTX из Gamma и других нейросетей — Внятно.про</title>
-<meta name="description" content="Найдите в презентации PowerPoint слайды с таблицами, картинками, текстом и заметками. Проверка PPTX в вашем браузере, без отправки файла. Есть примеры с редактируемой таблицей и после конвертации PDF.">
+<meta name="description" content="Найдите число из документа Word в презентации PowerPoint. Узнайте, где оно осталось после экспорта из нейросети — в тексте, таблице или заметках. Проверка PPTX в браузере без отправки файла.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://yavleninma.github.io/presentation-demand-2026/powerpoint.html">
 <link rel="alternate" href="llms.txt" type="text/plain" title="Указатель материалов">
@@ -14,20 +14,20 @@
 <meta property="og:url" content="https://yavleninma.github.io/presentation-demand-2026/powerpoint.html">
 <meta property="og:title" content="Что можно изменить в PowerPoint после экспорта из Gamma?">
 <meta property="og:description" content="Проверьте, где в файле PPTX настоящая таблица, где рисунок и на каких слайдах есть заметки докладчика.">
-<link rel="stylesheet" href="powerpoint.css?v=2">
-<script type="module" src="powerpoint.js?v=2"></script>
+<link rel="stylesheet" href="powerpoint.css?v=3">
+<script type="module" src="powerpoint.js?v=3"></script>
 </head>
 <body>
 <header>
   <a href="./" class="wordmark"><i aria-hidden="true"></i>Внятно.про</a>
-  <nav aria-label="Практикум"><a href="compare.html">Сравнить сервисы</a><a href="#gamma">Экспорт из Gamma</a><a href="#pdf">Из PDF в PPTX</a></nav>
+  <nav aria-label="Практикум"><a href="compare.html">Сравнить сервисы</a><a href="#gamma">Экспорт из Gamma</a><a href="#word">Из Word в PPTX</a><a href="#pdf">Из PDF в PPTX</a></nav>
 </header>
 <main>
   <section class="hero" aria-labelledby="headline">
     <div class="intro">
       <p class="kicker">Практикум по PowerPoint</p>
       <h1 id="headline">Таблица или картинка?</h1>
-      <p class="introtext">Проверьте презентацию из Gamma, Внятно.про или другого сервиса. Узнайте, на каких слайдах есть ячейки таблицы, текст и заметки докладчика.</p>
+      <p class="introtext">Проверьте презентацию из Gamma, Внятно.про или другого сервиса. Найдите число из отчёта в тексте слайдов, ячейках таблицы и заметках докладчика.</p>
       <div class="actions" id="actions" hidden>
         <input id="pick" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden>
         <button id="choose" aria-describedby="limits">Выбрать PPTX</button>
@@ -51,6 +51,12 @@
     <div class="row"><h2 id="resultTitle" tabindex="-1">Результат проверки</h2><button class="quiet" id="clear">Очистить</button></div>
     <p id="totals"></p>
     <p class="advice" id="advice"></p>
+    <div id="finder">
+      <label for="number">Найти число из исходника</label>
+      <input id="number" type="search" inputmode="decimal" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Например, 1 450" aria-describedby="format">
+      <p id="matches" role="status"></p>
+      <p class="detail" id="format">Ищем на всех слайдах, включая скрытые. Вводите число без знака и единиц. 1,5 и 1.5 совпадают, 1,50 ищите отдельно. Сверьте знак и единицы в оригинале. В картинках и диаграммах поиск не работает.</p>
+    </div>
     <div class="filters" id="filters" role="group" aria-label="Какие слайды показать">
       <button data-show="all" aria-pressed="true">Все</button>
       <button data-show="tables" aria-pressed="false">С таблицами</button>
@@ -62,6 +68,20 @@
     <p class="detail">Фильтр «Проверить картинки» оставляет слайды с изображением без отдельных текстовых фигур, таблиц и диаграмм. В колонке «Текст» считаем непустые фигуры с текстом. Ячейки, подписи внутри диаграмм, фон и образец слайда туда не входят. В колонке «Заметки» отмечаем текст докладчика. Скрытые слайды включены в нумерацию.</p>
     <p><a href="https://vnyatno.pro/instrumenty/peredelat-prezentaciyu?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=pptx_remake#primer-pptx">Как переделать презентацию по слайдам и заметкам во Внятно.про&nbsp;↗</a></p>
     <p id="compareFiles" hidden><a href="#pdf">Сравнить два учебных PPTX ↓</a></p>
+  </section>
+  <section id="word" class="lesson">
+    <p class="kicker">Задание для нейросети</p>
+    <h2>Как сделать презентацию из Word и проверить, что увидят слушатели</h2>
+    <p>В учебном отделе закупок счёт от 100&nbsp;000 рублей дополнительно проверяет финансовый директор. Ведущему нужен слайд с вопросом про 99&nbsp;000 рублей. Если правило появится рядом с вопросом, слушатели сразу увидят подсказку.</p>
+    <button hidden id="wordDemo">Найти 100 000 в примере</button>
+    <p>В нашем файле 100&nbsp;000 есть на слайдах 2, 3 и 4. На пятом эта сумма встречается только в заметках докладчика. Попробуйте найти 99&nbsp;000. Вопрос с этой суммой должен быть в тексте пятого слайда.</p>
+    <h3>Как повторить на том же документе</h3>
+    <ol>
+      <li>Скачайте <a href="https://raw.githubusercontent.com/yavleninma/vnyatno-ai/main/case/soglasovanie-scheta.docx">учебную инструкцию в Word</a>. В ней вымышленные правила. В <a href="https://vnyatno.pro/instrumenty/prezentaciya-iz-dokumenta?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=word_to_pptx" target="_blank" rel="noopener">нейросети Внятно.про</a> выберите с устройства файл <b>soglasovanie-scheta.docx</b>. Встроенный пример DOCX на сайте посвящён продажам.</li>
+      <li>Скопируйте задание для ИИ<br>«Сделай пять слайдов для нового сотрудника. Объясни порядок согласования, предложи два счёта из инструкции, затем разбери решения. На последнем слайде спроси, кто согласует счёт на 99&nbsp;000 рублей, если заполнены все поля. Ответ и порог оставь в заметках к этому слайду».</li>
+      <li>Проверьте план перед сборкой. Во Внятно.про все слайды можно посмотреть бесплатно со знаком превью. Для скачивания PPTX нужна подписка. Можно начать с <a href="soglasovanie-scheta.pptx" download>готового PPTX команды Внятно.про</a>. Мы составили этот пример вручную и выгрузили через сервис.</li>
+    </ol>
+    <p>На втором слайде проверьте, сохранилось ли слово «включительно». Замена «от» на «больше» изменила бы решение по счёту ровно на 100&nbsp;000.</p>
   </section>
   <section id="manual" class="lesson">
     <p class="kicker">Проверка за одну правку</p>
