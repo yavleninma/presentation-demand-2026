@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Как проверить PPTX из Gamma и других нейросетей — Внятно.про</title>
+<meta name="description" content="Найдите в презентации PowerPoint слайды с таблицами, картинками, текстом и заметками. Проверка PPTX в вашем браузере, без отправки файла. Есть пример на три слайда.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://yavleninma.github.io/presentation-demand-2026/powerpoint.html">
+<link rel="alternate" href="llms.txt" type="text/plain" title="Указатель материалов">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yavleninma.github.io/presentation-demand-2026/powerpoint.html">
+<meta property="og:title" content="Что можно изменить в PowerPoint после экспорта из Gamma?">
+<meta property="og:description" content="Проверьте, где в файле PPTX настоящая таблица, где рисунок и на каких слайдах есть заметки докладчика.">
+<link rel="stylesheet" href="powerpoint.css">
+<script type="module" src="powerpoint.js"></script>
+</head>
+<body>
+<header>
+  <a href="./" class="wordmark"><i aria-hidden="true"></i>Внятно.про</a>
+  <nav aria-label="Практикум"><a href="compare.html">Сравнить сервисы</a><a href="#gamma">Экспорт из Gamma</a></nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <div class="intro">
+      <p class="kicker">Практикум по PowerPoint</p>
+      <h1 id="headline">Таблица или картинка?</h1>
+      <p class="introtext">Проверьте презентацию из Gamma, Внятно.про или другого сервиса. Узнайте, на каких слайдах есть ячейки таблицы, текст и заметки докладчика.</p>
+      <div class="actions" id="actions" hidden>
+        <input id="pick" type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden>
+        <button id="choose" aria-describedby="limits">Выбрать PPTX</button>
+        <button id="try" class="secondary">Проверить пример</button>
+      </div>
+      <p class="detail" id="limits">До 40 МиБ и 200 слайдов. Ваш файл остаётся в браузере.</p>
+      <p id="fallback">Для автоматической проверки нужен JavaScript. Ниже можно <a href="#manual">проверить файл вручную</a>.</p>
+    </div>
+    <figure aria-label="На втором слайде учебной презентации ячейки можно менять по отдельности">
+      <div class="paper">
+        <div class="sheethead"><span>Отчёт за квартал</span><span>02 / 03</span></div>
+        <strong>По 60 тыс. ₽ сверх плана</strong>
+        <table class="sample"><thead><tr><th>Тыс. ₽</th><th>Май</th><th>Июнь</th></tr></thead>
+        <tbody><tr><th>Выручка</th><td>1 380</td><td>1 510</td></tr><tr><th>План</th><td>1 320</td><td class="selected">1 450</td></tr><tr><th>Сверх плана</th><td>60</td><td>60</td></tr></tbody></table>
+      </div>
+      <figcaption>Учебный пример · таблица PowerPoint</figcaption>
+    </figure>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+  <section hidden id="results" aria-labelledby="resultTitle">
+    <div class="row"><h2 id="resultTitle" tabindex="-1">Результат проверки</h2><button class="quiet" id="clear">Очистить</button></div>
+    <p id="totals"></p>
+    <p class="advice" id="advice"></p>
+    <div class="filters" id="filters" role="group" aria-label="Какие слайды показать">
+      <button data-show="all" aria-pressed="true">Все</button>
+      <button data-show="tables" aria-pressed="false">С таблицами</button>
+      <button data-show="check" aria-pressed="false">Проверить картинки</button>
+      <button data-show="noNotes" aria-pressed="false">Без заметок</button>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div id="rows"></div>
+    <p class="detail">Фильтр «Проверить картинки» оставляет слайды с изображением без отдельных текстовых фигур, таблиц и диаграмм. В колонке «Текст» считаем непустые фигуры с текстом. Ячейки, подписи внутри диаграмм, фон и образец слайда туда не входят. В колонке «Заметки» отмечаем текст докладчика. Скрытые слайды включены в нумерацию.</p>
+    <p><a href="https://vnyatno.pro/instrumenty/peredelat-prezentaciyu?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=pptx_remake#primer-pptx">Как переделать презентацию по слайдам и заметкам во Внятно.про&nbsp;↗</a></p>
+  </section>
+  <section id="manual" class="lesson">
+    <p class="kicker">Проверка за одну правку</p>
+    <h2>Попробуйте заменить одно число</h2>
+    <p>Скачайте <a href="otchet-po-zametkam.pptx" download>учебный отчёт на три слайда (PPTX, 81 КБ)</a> и откройте копию в PowerPoint. На втором слайде есть одна таблица, а заметки докладчика есть у всех трёх. Числа вымышлены.</p>
+    <ol>
+      <li>На втором слайде поставьте курсор в ячейку «План» за июнь. Замените 1 450 на 1 460. Если выделяется вся картинка, найдите исходную таблицу или соберите её заново.</li>
+      <li>При выручке 1 510 тысяч рублей превышение плана за июнь теперь составляет 50 тысяч. Май по-прежнему дал 60 тысяч сверх плана. В столбце «Изменение» прирост плана составит 140 тысяч, а разница в строке «Сверх плана» — минус 10 тысяч. Поправьте и заголовок.</li>
+      <li>Сверьте итог на первом слайде и в заметках. Теперь превышение за квартал составляет 150 тысяч рублей. Выручка осталась прежней.</li>
+    </ol>
+    <p>Инструмент показывает типы объектов в файле. Он не читает текст на картинках, не проверяет расчёты и не определяет, разрешено ли редактирование. Проверьте нужную ячейку в PowerPoint, даже если на слайде нашлась таблица.</p>
+  </section>
+  <section id="gamma" class="lesson">
+    <h2>Как выгрузить презентацию из Gamma в PowerPoint</h2>
+    <p>В Gamma откройте меню <b>Share → Export</b>, выберите <b>PowerPoint (PPTX)</b>. Если собираетесь менять числа, проверьте переключатель <b>Editable tables</b>. По <a href="https://help.gamma.app/en/articles/8022861-what-s-the-easiest-way-to-export-my-gamma">справке Gamma</a> он включён по умолчанию. Таблица, которую вы вставили как снимок экрана, может остаться рисунком.</p>
+    <p>Вернитесь к проверке и выберите полученный PPTX. Сравните количество таблиц с исходником. Если таблицы есть, а границы строк съехали, посмотрите, какой шрифт подставил PowerPoint на компьютере для выступления. Перед отправкой пройдите <a href="https://vnyatno.pro/blog/prezentaciya-v-powerpoint?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=pptx_handoff">проверку графиков, подписей и версии для показа</a>.</p>
+    <h3>Как сравнить две нейросети на одном отчёте</h3>
+    <p><a href="https://vnyatno.pro/gamma?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=presentation_demand&amp;utm_content=pptx_compare#primer-gamma">Откройте общее задание для Gamma и Внятно.про</a>. Попросите оба сервиса оставить таблицу с итогами по месяцам. Во Внятно.про до сборки можно изменить план, а после — посмотреть все слайды со знаком превью. Скачивание чистого PPTX входит в подписку.</p>
+    <p>По очереди проверьте две выгрузки. Выберите ту, в которой коллеге проще обновить таблицу, изменить вывод и найти нужную подсказку к выступлению.</p>
+  </section>
+</main>
+<footer><span>Внятно.про — ИИ для работы, учёбы и жизни</span><a href="https://github.com/yavleninma/presentation-demand-2026/blob/main/pptx-reader.js">Как устроена проверка</a><a href="llms.txt">Материалы</a></footer>
+</body>
+</html>
